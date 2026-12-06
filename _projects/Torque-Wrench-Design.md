@@ -1,0 +1,391 @@
+---
+layout: project
+title: Torque Wrench Design
+description: Design Project — MAE3270
+image: /assets/images/torque-wrench-cover.png
+---
+
+<!--
+  SEARCH THIS FILE FOR "TODO" TO FIND EVERYTHING STILL TO FILL IN.
+  Final-design numbers below are from the script run with L = 20 in, h = 0.55 in, b = 0.26 in (TMZF).
+  If you rerun the script with a new margin or limits, update the worked example and the summary strip.
+-->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+  main.container { max-width: 100% !important; padding-left: 4rem !important; padding-right: 4rem !important; }
+
+  .tw-page { font-family: 'Instrument Sans', sans-serif; color: #1a1a18; padding: 2rem 0 4rem; }
+  .tw-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 3rem; align-items: start; }
+
+  /* Sticky table of contents */
+  .tw-toc { position: sticky; top: 1.5rem; font-size: 13.5px; line-height: 1.4; }
+  .tw-toc-label { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #9aaa8e; margin-bottom: 0.6rem; }
+  .tw-toc a { display: block; padding: 0.35rem 0 0.35rem 0.75rem; color: #4a5a44; text-decoration: none; border-left: 2px solid #d4dece; }
+  .tw-toc a:hover { color: #2a3328; border-left-color: #8aab7e; }
+  .tw-toc a.tw-toc-sub { padding-left: 1.5rem; font-size: 12.5px; color: #7a8c6e; }
+
+  /* Header */
+  .tw-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #7a8c6e; margin: 0 0 0.5rem; }
+  .tw-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; margin: 0 0 0.75rem; }
+  .tw-subtitle { font-size: 17px; color: #5a6652; line-height: 1.5; max-width: 640px; margin: 0 0 1.5rem; }
+
+  .tw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin: 1.25rem 0 2rem; }
+  .tw-stat { background: #f7f9f5; border: 1px solid #d4dece; border-radius: 6px; padding: 0.75rem 1rem; }
+  .tw-stat-num { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #4a6741; line-height: 1.1; }
+  .tw-stat-label { font-size: 12px; color: #7a8c6e; margin-top: 0.25rem; line-height: 1.35; }
+
+  /* Sections */
+  .tw-section { padding: 2.25rem 0; border-top: 1px solid #e2ece0; }
+  .tw-section:first-of-type { border-top: none; padding-top: 0; }
+  .tw-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a8c6e; margin: 0 0 0.35rem; }
+  .tw-h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; font-weight: 400; margin: 0 0 1rem; line-height: 1.2; }
+  .tw-h3 { font-size: 1.05rem; font-weight: 600; color: #2a3328; margin: 1.75rem 0 0.5rem; }
+  .tw-body { font-size: 16px; line-height: 1.75; color: #2e3830; max-width: 860px; }
+  .tw-body p { margin: 0 0 0.9rem; }
+  .tw-body ul, .tw-body ol { margin: 0 0 0.9rem; padding-left: 1.4rem; }
+  .tw-body li { margin-bottom: 0.35rem; }
+
+  /* Tables */
+  .tw-table-wrap { overflow-x: auto; margin: 1rem 0 1.25rem; }
+  .tw-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  .tw-table th { text-align: left; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #7a8c6e; background: #f7f9f5; border-bottom: 2px solid #d4dece; padding: 0.55rem 0.75rem; white-space: nowrap; }
+  .tw-table td { border-bottom: 1px solid #e8f0e4; padding: 0.6rem 0.75rem; vertical-align: top; }
+  .tw-table td.tw-eq, .tw-table td.tw-num { font-family: 'DM Mono', monospace; font-size: 13px; }
+  .tw-pass { color: #3f7a34; font-weight: 600; }
+  .tw-fail { color: #a8442f; font-weight: 600; }
+
+  /* Callouts, code, steps */
+  .tw-callout { background: #f7f9f5; border-left: 3px solid #8aab7e; border-radius: 0 6px 6px 0; padding: 0.85rem 1.1rem; margin: 1rem 0; font-size: 15px; line-height: 1.65; color: #3e4e38; max-width: 860px; }
+  .tw-callout strong { color: #2a3328; }
+  .tw-code { background: #1f2a1c; color: #dfe9d9; border-radius: 6px; padding: 1rem 1.25rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; margin: 1rem 0; }
+  .tw-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin: 1rem 0 1.5rem; }
+  .tw-step { background: #f7f9f5; border: 1px solid #d4dece; border-radius: 6px; padding: 0.9rem 1rem; }
+  .tw-step-num { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #7a8c6e; margin-bottom: 0.25rem; }
+  .tw-step-name { font-size: 15px; font-weight: 600; color: #2a3328; margin-bottom: 0.3rem; }
+  .tw-step-desc { font-size: 14px; color: #5a6a54; line-height: 1.55; }
+
+  /* Placeholders for things still to add */
+  .tw-todo { border: 1.5px dashed #b8c9b0; border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; background: #fbfcfa; font-size: 14.5px; line-height: 1.65; color: #5a6a54; max-width: 860px; }
+  .tw-todo-title { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #a0753a; margin-bottom: 0.4rem; }
+  .tw-todo ul { margin: 0.3rem 0 0; padding-left: 1.3rem; }
+  .tw-fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .tw-fig-slot { aspect-ratio: 4 / 3; border: 1.5px dashed #b8c9b0; border-radius: 6px; background: #fbfcfa; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-size: 13px; color: #7a8c6e; }
+  .tw-caption { font-size: 12.5px; color: #7a8c6e; margin-top: 0.4rem; }
+
+  @media (max-width: 900px) {
+    main.container { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+    .tw-layout { grid-template-columns: 1fr; }
+    .tw-toc { position: static; display: none; }
+  }
+</style>
+
+<div class="tw-page">
+<div class="tw-layout">
+
+  <!-- ============ SIDE NAV ============ -->
+  <nav class="tw-toc" aria-label="Page sections">
+    <div class="tw-toc-label">Contents</div>
+    <a href="#overview">Overview</a>
+    <a href="#hand-calcs">Hand calculations</a>
+    <a href="#script">MATLAB design script</a>
+    <a href="#baseline">Baseline design</a>
+    <a href="#design">Final design</a>
+    <a class="tw-toc-sub" href="#cad">CAD model</a>
+    <a class="tw-toc-sub" href="#material">Material</a>
+    <a class="tw-toc-sub" href="#fem">FEM analysis</a>
+    <a class="tw-toc-sub" href="#cost-env">Weight, cost, environment</a>
+    <a href="#reflection">Reflection</a>
+  </nav>
+
+  <main class="tw-main">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="tw-section" id="overview">
+    <p class="tw-eyebrow">MAE3270 · Fall 2026 · Last HW Design Project</p>
+    <h1 class="tw-title">Torque Wrench Design</h1>
+    <p class="tw-subtitle">
+      A non-ratcheting, 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf, designed with hand calculations, a MATLAB screening tool, Granta material data, and finite element analysis in ANSYS.
+    </p>
+    <p class="tw-caption">Worked with: TODO (name, or "worked individually")</p>
+
+    <div class="tw-stats">
+      <div class="tw-stat"><div class="tw-stat-num">TMZF Ti</div><div class="tw-stat-label">Material (Ti-12Mo-6Zr-2Fe beta titanium)</div></div>
+      <div class="tw-stat"><div class="tw-stat-num">20 × 0.55 × 0.26</div><div class="tw-stat-label">L × h × b (in)</div></div>
+      <div class="tw-stat"><div class="tw-stat-num">2.00 in</div><div class="tw-stat-label">Deflection at 600 in-lbf (hand). FEM: TODO</div></div>
+      <div class="tw-stat"><div class="tw-stat-num">45.8 ksi</div><div class="tw-stat-label">Max normal stress (hand). FEM: TODO</div></div>
+      <div class="tw-stat"><div class="tw-stat-num">0.52 lb</div><div class="tw-stat-label">Handle weight</div></div>
+    </div>
+
+    <div class="tw-body">
+      <p>The wrench transduces torque through the deflection of the handle, so the design goal is to maximize deflection at the rated torque while surviving static loading, crack growth, and fatigue. The requirements are:</p>
+      <ul>
+        <li>Deflection of at least 1 in at T = 600 in-lbf</li>
+        <li>Safety factor of 2 against yield (ductile) or fracture (brittle)</li>
+        <li>Safety factor of 2 against crack growth from an assumed 0.04 in (1 mm) edge crack</li>
+        <li>Fatigue stress safety factor of 1.5 under fully reversed T = ±600 in-lbf for 10⁵ cycles</li>
+        <li>Low cost, good machinability, low weight, recyclable, corrosion resistant</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HAND CALCULATIONS ============ -->
+  <section class="tw-section" id="hand-calcs">
+    <p class="tw-label">Method</p>
+    <h2 class="tw-h2">Hand calculations: a worked example</h2>
+    <div class="tw-body">
+      <p>The handle is modeled as a cantilever beam clamped at the drive, with a force P applied a distance L away so that P = T/L. The cross section is a rectangle of width h (in the bending direction) and thickness b. The same eight formulas are applied below to the final design (TMZF titanium) and, for comparison, to the assignment's baseline (M42 steel).</p>
+    </div>
+
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead>
+          <tr><th>Quantity</th><th>Formula</th><th>Final design (TMZF)</th><th>Baseline (M42)</th><th>Requirement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Load at the end</td><td class="tw-eq">P = T / L</td><td class="tw-num">600 / 20 = 30.0 lbf</td><td class="tw-num">37.5 lbf</td><td>n/a</td></tr>
+          <tr><td>Second moment of area</td><td class="tw-eq">I = b h³ / 12</td><td class="tw-num">0.26 (0.55)³ / 12 = 3.605×10⁻³ in⁴</td><td class="tw-num">3.797×10⁻³ in⁴</td><td>n/a</td></tr>
+          <tr><td>Max normal stress</td><td class="tw-eq">σ = M c / I = 6T / (b h²)</td><td class="tw-num">3600 / (0.26 · 0.3025) = <strong>45.8 ksi</strong></td><td class="tw-num">35.56 ksi</td><td>n/a</td></tr>
+          <tr><td>Load point deflection</td><td class="tw-eq">δ = P L³ / (3 E I)</td><td class="tw-num">30 (20)³ / (3 · 11.12×10⁶ · 3.605×10⁻³) = <strong>1.995 in</strong></td><td class="tw-num">0.421 in</td><td>≥ 1.0 in <span class="tw-pass">✓</span></td></tr>
+          <tr><td>Static safety factor</td><td class="tw-eq">X<sub>σ</sub> = S<sub>y</sub> / σ  (S<sub>u</sub> if brittle)</td><td class="tw-num">130.0 / 45.8 = <strong>2.84</strong></td><td class="tw-num">10.4</td><td>≥ 2.0 <span class="tw-pass">✓</span></td></tr>
+          <tr><td>Stress intensity</td><td class="tw-eq">K<sub>I</sub> = F σ √(π a)</td><td class="tw-num">1.12 (45.8)(0.3545) = 18.2 ksi√in</td><td class="tw-num">14.1 ksi√in</td><td>n/a</td></tr>
+          <tr><td>Crack growth safety factor</td><td class="tw-eq">X<sub>K</sub> = K<sub>IC</sub> / K<sub>I</sub></td><td class="tw-num">80.1 / 18.2 = <strong>4.41</strong></td><td class="tw-num">1.06</td><td>≥ 2.0 <span class="tw-pass">✓</span></td></tr>
+          <tr><td>Fatigue safety factor</td><td class="tw-eq">X<sub>S</sub> = S<sub>f</sub> / σ  (R = −1)</td><td class="tw-num">69.2 / 45.8 = <strong>1.51</strong></td><td class="tw-num">4.22</td><td>≥ 1.5 <span class="tw-pass">✓</span></td></tr>
+          <tr><td>Weight and cost</td><td class="tw-eq">W = ρ b h L,  cost = W × price</td><td class="tw-num">0.1805 (0.26)(0.55)(20) = 0.516 lb → $7.84</td><td class="tw-num">1.04 lb → $6.26</td><td>n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="tw-caption">Inputs: E = 11.12 Msi, S<sub>y</sub> = 130.0 ksi, S<sub>f</sub> = 69.2 ksi (Granta, 10⁷ cycles), K<sub>IC</sub> = 80.1 ksi√in, F = 1.12, a = 0.04 in, ρ = 0.1805 lb/in³, price = $15.2/lb. The baseline column reproduces the values given in the assignment.</p>
+
+    <h3 class="tw-h3">Working backwards: sizing the handle</h3>
+    <div class="tw-body">
+      <p>To choose dimensions, each safety-factor requirement is turned into a maximum allowable stress. The lowest one governs, and the thinnest thickness that keeps σ at that limit is the lightest, most flexible choice.</p>
+    </div>
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Limit</th><th>Formula</th><th>TMZF</th></tr></thead>
+        <tbody>
+          <tr><td>Static</td><td class="tw-eq">σ<sub>allow</sub> = S<sub>y</sub> / 2</td><td class="tw-num">65.0 ksi</td></tr>
+          <tr><td>Crack growth</td><td class="tw-eq">σ<sub>allow</sub> = K<sub>IC</sub> / (2 F √(π a))</td><td class="tw-num">100.9 ksi</td></tr>
+          <tr><td>Fatigue (governs)</td><td class="tw-eq">σ<sub>allow</sub> = S<sub>f</sub> / 1.5</td><td class="tw-num"><strong>46.1 ksi</strong></td></tr>
+          <tr><td>Required thickness</td><td class="tw-eq">b = 6T / (σ<sub>allow</sub> h²)</td><td class="tw-num">3600 / (46,100 · 0.55²) = 0.258 in → <strong>0.26 in</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tw-callout">
+      <strong>Why deflection favors this material.</strong> At the stress limit, deflection becomes δ = 2 σ<sub>allow</sub> L² / (3 E h). Deflection rises with allowable stress and falls with stiffness E and width h, so a material with a high strength-to-modulus ratio, like this beta titanium (low E for a high-strength alloy), reaches the 1 in requirement in a shorter, wider handle.
+    </div>
+  </section>
+
+  <!-- ============ MATLAB SCRIPT ============ -->
+  <section class="tw-section" id="script">
+    <p class="tw-label">Method</p>
+    <h2 class="tw-h2">The MATLAB design script</h2>
+    <div class="tw-body">
+      <p>Doing the calculations above by hand for dozens of materials and hundreds of dimension combinations is not practical, so the same formulas were coded into a MATLAB script (<code>wrench_screening.m</code>) that screens materials and sizes the handle for each one. It works in four steps.</p>
+    </div>
+
+    <div class="tw-steps">
+      <div class="tw-step"><div class="tw-step-num">STEP 01</div><div class="tw-step-name">Validate</div><div class="tw-step-desc">The script runs the assignment's baseline (M42, L = 16, h = 0.45, b = 0.5) and compares seven outputs with the given values. All match within 1%, so the formulas are correct before anything else is trusted.</div></div>
+      <div class="tw-step"><div class="tw-step-num">STEP 02</div><div class="tw-step-name">Enter Granta data</div><div class="tw-step-desc">Each candidate material is entered in Granta's units (MPa, GPa, kg/m³, USD/kg) and converted to psi, inches, and pounds. Lower bounds are used for strength and toughness, and the upper bound for price.</div></div>
+      <div class="tw-step"><div class="tw-step-num">STEP 03</div><div class="tw-step-name">Size the handle</div><div class="tw-step-desc">For every combination of L and h, the script finds the governing σ<sub>allow</sub> and the thinnest b that meets it (the "working backwards" calculation above), then checks all four requirements with the forward formulas.</div></div>
+      <div class="tw-step"><div class="tw-step-num">STEP 04</div><div class="tw-step-name">Score and rank</div><div class="tw-step-desc">Designs that pass are scored from 1 to 10, the best design for each material is kept, and materials are ranked. Materials that cannot meet the requirements are reported as failures with the reason.</div></div>
+    </div>
+
+    <h3 class="tw-h3">The core of the script</h3>
+    <div class="tw-body"><p>The function below is the hand calculation table, written once and applied to every candidate design at once.</p></div>
+<pre class="tw-code">P        = req.T ./ L;                       % load at distance L
+I        = b .* h.^3 / 12;                   % second moment of area
+r.sigma  = 6*req.T ./ (b .* h.^2);           % max normal stress
+r.defl   = P .* L.^3 ./ (3 * m.E .* I);      % load point deflection
+K        = req.F_geom .* r.sigma .* sqrt(pi*req.a);
+r.SF_static = m.sStatic ./ r.sigma;          % static safety factor
+r.SF_K      = m.KIC ./ K;                    % crack growth safety factor
+r.SF_fat    = m.sFat ./ r.sigma;             % fatigue safety factor
+r.weight = m.rho .* b .* h .* L;             % lb
+r.cost   = r.weight .* m.cost;               % USD</pre>
+
+    <h3 class="tw-h3">Design space and scoring</h3>
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Setting</th><th>Value</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Length L</td><td class="tw-num">8 to 20 in</td><td>Practical wrench length; longer handles deflect more but weigh more</td></tr>
+          <tr><td>Width h</td><td class="tw-num">0.5 to 1.0 in</td><td>At least as wide as the 3/8 in drive</td></tr>
+          <tr><td>Thickness b</td><td class="tw-num">0.25 to 1.5 in</td><td>TODO: state your reason for this range</td></tr>
+          <tr><td>Crack geometry factor F</td><td class="tw-num">1.12</td><td>Reproduces the baseline crack safety factor of 1.06</td></tr>
+          <tr><td>Fatigue strength</td><td class="tw-num">Granta, 10⁷ cycles</td><td>Conservative, since the requirement is 10⁵ cycles</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Score category</th><th>Weight</th><th>0 to 1 sub-score</th></tr></thead>
+        <tbody>
+          <tr><td>Deflection</td><td class="tw-num">0.30</td><td>0 at 1 in, 1 at 2 in or more</td></tr>
+          <tr><td>Machinability</td><td class="tw-num">0.30</td><td>From the rating word (see note below)</td></tr>
+          <tr><td>Weight</td><td class="tw-num">0.10</td><td>1 at 1 lb or less, 0 at 3 lb or more</td></tr>
+          <tr><td>Material cost</td><td class="tw-num">0.10</td><td>1 at $2 or less, 0 at $10 or more</td></tr>
+          <tr><td>Corrosion resistance</td><td class="tw-num">0.10</td><td>Granta fresh-water rating</td></tr>
+          <tr><td>Recyclability</td><td class="tw-num">0.10</td><td>1 if recyclable, 0 if not</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tw-caption">Overall score = 1 + 9 × Σ (weight × sub-score). Machinability is rated from Granta's machining speed, using alloy-family ease of machining as a guide: titanium alloys are "difficult", stainless steels "moderate". TODO: update the weights above if you change them in section 3 of the script.</p>
+
+    <h3 class="tw-h3">Screening results</h3>
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Material</th><th>Governing limit</th><th>Result</th><th>Score</th><th>Best design (L × h × b, in)</th></tr></thead>
+        <tbody>
+          <tr><td>Ti-12Mo-6Zr-2Fe (TMZF)</td><td>Fatigue</td><td class="tw-pass">PASS</td><td class="tw-num">7.3</td><td class="tw-num">20.0 × 0.55 × 0.26</td></tr>
+          <tr><td>Elgiloy/Phynox Co superalloy</td><td>Fatigue</td><td class="tw-pass">PASS</td><td class="tw-num">4.7</td><td class="tw-num">20.0 × 0.50 × 0.25</td></tr>
+          <tr><td>300M low-alloy steel, Q&amp;T</td><td>Crack growth</td><td class="tw-fail">FAIL</td><td class="tw-num">n/a</td><td>Best deflection 0.99 in (needs 1.0)</td></tr>
+          <tr><td>4140 low-alloy steel, OQ&amp;T</td><td>Fatigue</td><td class="tw-fail">FAIL</td><td class="tw-num">n/a</td><td>Best deflection 0.76 in</td></tr>
+          <tr><td>Custom 450 stainless</td><td>Fatigue</td><td class="tw-fail">FAIL</td><td class="tw-num">n/a</td><td>Best deflection 0.69 in</td></tr>
+          <tr><td>M42 steel (baseline)</td><td>Crack growth</td><td class="tw-fail">FAIL</td><td class="tw-num">n/a</td><td>Best deflection 0.31 in</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tw-body">
+      <p>With the width limited to at least the 3/8 in drive, only the two low-modulus, high-toughness materials meet the deflection requirement, and TMZF scores highest. The steels fail because their higher stiffness makes 1 in of deflection unreachable inside the allowed length and width.</p>
+    </div>
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO</div>
+      <ul>
+        <li>Add the bar chart of scores from the script (figure caption: "Material scores from <code>wrench_screening.m</code>")</li>
+        <li>Optionally link the script file (<code>/assets/files/wrench_screening.m</code>) or paste it in a collapsed block</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5.1 BASELINE ============ -->
+  <section class="tw-section" id="baseline">
+    <p class="tw-label">Part 1</p>
+    <h2 class="tw-h2">The baseline design</h2>
+
+    <h3 class="tw-h3">Results</h3>
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Quantity</th><th>Hand calculation</th><th>FEM (ANSYS)</th><th>Difference</th></tr></thead>
+        <tbody>
+          <tr><td>Max normal stress (ksi)</td><td class="tw-num">35.56</td><td class="tw-num">TODO</td><td class="tw-num">TODO</td></tr>
+          <tr><td>Load point deflection (in)</td><td class="tw-num">0.421</td><td class="tw-num">TODO</td><td class="tw-num">TODO</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tw-fig-grid">
+      <div><div class="tw-fig-slot">TODO: ANSYS total deformation contour, baseline</div><p class="tw-caption">Baseline FEM deformation</p></div>
+      <div><div class="tw-fig-slot">TODO: ANSYS normal stress contour, baseline</div><p class="tw-caption">Baseline FEM normal stress</p></div>
+    </div>
+
+    <h3 class="tw-h3">Questions</h3>
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO: 1. How do the FEM and hand-calculated maximum normal stresses compare?</div>
+      Points to cover: whether FEM peak is higher; stress concentration where the handle meets the clamped drive (beam theory has none); mesh refinement near that corner; singularity at a sharp clamped edge; where the hand value matches (away from the clamp).
+    </div>
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO: 2. How do the FEM and hand-calculated displacements compare?</div>
+      Points to cover: percent difference; beam theory assumes a rigid clamp and ignores shear deformation; the FEM includes the compliance of the drive and clamped region; effect of the thin versus long handle.
+    </div>
+  </section>
+
+  <!-- ============ 5.2 FINAL DESIGN ============ -->
+  <section class="tw-section" id="design">
+    <p class="tw-label">Part 2</p>
+    <h2 class="tw-h2">The final design</h2>
+
+    <h3 class="tw-h3" id="cad">CAD model</h3>
+    <div class="tw-fig-grid">
+      <div><div class="tw-fig-slot">TODO: isometric CAD view with all key dimensions (L, h, b, drive size, 0.4 in clamped zone)</div><p class="tw-caption">Final design, dimensioned</p></div>
+      <div><div class="tw-fig-slot">TODO: second view (side or drive close-up)</div><p class="tw-caption">Drive detail</p></div>
+    </div>
+
+    <h3 class="tw-h3" id="material">Material and properties</h3>
+    <div class="tw-body"><p>Ti-12Mo-6Zr-2Fe (TMZF), a beta titanium alloy used in orthopaedic implants. It was selected because it is the only candidate besides Elgiloy that meets the deflection requirement, and it scored highest overall. TODO: add 1 to 2 sentences on why it beat Elgiloy (lighter, cheaper, more flexible).</p></div>
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Property</th><th>Value used</th></tr></thead>
+        <tbody>
+          <tr><td>Yield strength</td><td class="tw-num">130 ksi (896 MPa), lower bound</td></tr>
+          <tr><td>Fatigue strength</td><td class="tw-num">69.2 ksi at 10⁷ cycles, lower bound</td></tr>
+          <tr><td>Fracture toughness K<sub>IC</sub></td><td class="tw-num">80.1 ksi√in (88.0 MPa√m), lower bound</td></tr>
+          <tr><td>Young's modulus E</td><td class="tw-num">11.1 Msi (76.7 GPa), midpoint</td></tr>
+          <tr><td>Poisson's ratio</td><td class="tw-num">0.33</td></tr>
+          <tr><td>Density</td><td class="tw-num">0.1805 lb/in³</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="tw-h3">Loads and boundary conditions</h3>
+    <div class="tw-fig-grid">
+      <div><div class="tw-fig-slot">TODO: diagram of the FEM setup: fixed support on the drive's upper 0.4 in, 30 lbf force on the end face along h</div><p class="tw-caption">Boundary conditions applied in ANSYS</p></div>
+    </div>
+    <div class="tw-body"><p>The wrench is clamped over the upper 0.4 in of the drive, and a 30 lbf force (600 in-lbf ÷ 20 in) is applied to the end face of the handle, perpendicular to the width h. TODO: mention mesh size and any bonded contacts or merged bodies.</p></div>
+
+    <h3 class="tw-h3" id="fem">FEM results</h3>
+    <div class="tw-fig-grid">
+      <div><div class="tw-fig-slot">TODO: contour plot of maximum normal stress</div><p class="tw-caption">Normal stress at T = 600 in-lbf</p></div>
+      <div><div class="tw-fig-slot">TODO: total deformation contour</div><p class="tw-caption">Total deformation at T = 600 in-lbf</p></div>
+    </div>
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Quantity</th><th>Hand calculation</th><th>FEM</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td>Max normal stress (ksi)</td><td class="tw-num">45.8</td><td class="tw-num">TODO</td><td>Fatigue SF ≥ 1.5 means σ ≤ 46.1</td></tr>
+          <tr><td>Load point deflection (in)</td><td class="tw-num">1.995</td><td class="tw-num">TODO</td><td>≥ 1.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO: check against the requirements</div>
+      Compare the FEM peak stress with the allowable stresses (static 65.0, fatigue 46.1 ksi). If the peak sits at a stress concentration near the drive and exceeds the fatigue limit, say so and explain (singularity versus real concentration), or adjust the design (thicker b or fillet).
+    </div>
+
+    <h3 class="tw-h3" id="cost-env">Weight, cost, and environmental factors</h3>
+    <div class="tw-table-wrap">
+      <table class="tw-table">
+        <thead><tr><th>Factor</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Weight (handle)</td><td class="tw-num">0.516 lb</td></tr>
+          <tr><td>Material cost</td><td class="tw-num">$7.84 (0.516 lb at $15.2/lb)</td></tr>
+          <tr><td>Recyclable</td><td>Yes</td></tr>
+          <tr><td>Corrosion resistance (fresh water)</td><td>Excellent</td></tr>
+          <tr><td>Machinability</td><td>Poor: machining speed 50 sfm, titanium alloys are "difficult" to machine</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tw-callout">
+      <strong>Material cost is not part cost.</strong> Because titanium is slow to machine, machining time would likely cost more than the $7.84 of raw material. Cheaper steels fail the deflection requirement under this geometry, so this is the trade-off accepted for the design. TODO: mention that the critical-materials flag in Granta is "Yes" for this alloy, if you want to discuss supply risk.
+    </div>
+  </section>
+
+  <!-- ============ REFLECTION ============ -->
+  <section class="tw-section" id="reflection">
+    <p class="tw-label">Part 3</p>
+    <h2 class="tw-h2">Reflection</h2>
+
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO: 1. Other factors for a design you would manufacture and sell</div>
+      A few lines each. Ideas: calibration accuracy and repeatability, scale readability and aesthetics, ergonomics of the grip, tolerance and manufacturing cost, titanium supply and price volatility, end-of-life recycling, safety if the handle overloads, standards (ISO 6789).
+    </div>
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO: 2. Additional information, knowledge, and skills needed</div>
+      Ideas: real S-N data at 10⁵ cycles instead of 10⁷, a detailed model of the drive and indicator bar, stress concentrations and fillets, manufacturing process and tolerance, cost modeling (machining time, tooling), calibration and testing procedure.
+    </div>
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO: 3. How would you acquire it, beyond Google and AI?</div>
+      Ideas: ASM Handbook and materials databases, standards (ASTM, ISO), supplier datasheets, experts at a tool manufacturer, machinist and materials engineers, lab testing, courses and professional societies.
+    </div>
+    <div class="tw-todo">
+      <div class="tw-todo-title">TODO: 4. Why is lifelong learning essential, and how will you approach it?</div>
+      Ideas: tools and standards change; moving from hand calculations to FEM and back as a check; a specific habit (reading, projects, mentors) that you will actually do.
+    </div>
+  </section>
+
+  </main>
+</div><!-- end layout -->
+</div><!-- end tw-page -->
