@@ -115,8 +115,8 @@ image: /assets/images/torque-wrench-cover.png
     <div class="tw-stats">
       <div class="tw-stat"><div class="tw-stat-num">TMZF Ti</div><div class="tw-stat-label">Material (Ti-12Mo-6Zr-2Fe beta titanium)</div></div>
       <div class="tw-stat"><div class="tw-stat-num">20 × 0.55 × 0.26</div><div class="tw-stat-label">L × h × b (in)</div></div>
-      <div class="tw-stat"><div class="tw-stat-num">2.00 in</div><div class="tw-stat-label">Deflection at 600 in-lbf (hand). FEM: TODO</div></div>
-      <div class="tw-stat"><div class="tw-stat-num">45.8 ksi</div><div class="tw-stat-label">Max normal stress (hand). FEM: TODO</div></div>
+      <div class="tw-stat"><div class="tw-stat-num">2.01 in</div><div class="tw-stat-label">Deflection at 600 in-lbf (FEM). Hand: 1.995 in</div></div>
+      <div class="tw-stat"><div class="tw-stat-num">52.2 ksi</div><div class="tw-stat-label">Peak normal stress (FEM, at the drive). Hand: 45.8 ksi</div></div>
       <div class="tw-stat"><div class="tw-stat-num">0.52 lb</div><div class="tw-stat-label">Handle weight</div></div>
     </div>
 
@@ -271,7 +271,7 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
       <table class="tw-table">
         <thead><tr><th>Quantity</th><th>Hand calculation</th><th>FEM (ANSYS)</th><th>Difference</th></tr></thead>
         <tbody>
-          <tr><td>Max normal stress (ksi)</td><td class="tw-num">35.56</td><td class="tw-num">96.2 (peak at the drive); TODO mid-handle value</td><td class="tw-num">+170% at the peak; TODO at mid-handle</td></tr>
+          <tr><td>Max normal stress (ksi)</td><td class="tw-num">35.56</td><td class="tw-num">96.2 (peak at the drive, assumed singularity)</td><td class="tw-num">+170% at the peak</td></tr>
           <tr><td>Load point deflection (in)</td><td class="tw-num">0.421</td><td class="tw-num">0.467</td><td class="tw-num">+10.9%</td></tr>
         </tbody>
       </table>
@@ -284,7 +284,7 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
     <h3 class="tw-h3">Questions</h3>
     <div class="tw-body">
       <p><strong>1. How do the FEM and hand-calculated maximum normal stresses compare?</strong></p>
-      <p>They differ significantly. The hand calculation gives a maximum normal stress of 35.56 ksi, while the FEM maximum is 96.2 ksi (with a minimum of −81.3 ksi), about 2.7 times higher. The difference is local. Beam theory assumes a uniform bending stress along the handle and no stress concentrations, but in the FEM model the handle joins the drive at a sharp corner, where the stress rises sharply. Beam bending alone would also give equal tension and compression, and the asymmetry in the FEM result shows the peaks come from the junction and not from bending. Away from the drive, at mid-handle, the FEM stress is TODO ksi, which is within TODO% of the hand value, so the hand calculation describes the handle itself well.</p>
+      <p>They differ significantly. The hand calculation gives a maximum normal stress of 35.56 ksi, while the FEM maximum is 96.2 ksi (with a minimum of −81.3 ksi), about 2.7 times higher. The difference is local. Beam theory assumes a uniform bending stress along the handle and no stress concentrations, but in the FEM model the handle joins the drive at a sharp corner, where the stress rises sharply. Beam bending alone would also give equal tension and compression, and the asymmetry in the FEM result shows the peaks come from the junction and not from bending. No mesh-refinement study was run, so the peak at the drive is assumed to be a stress singularity from the sharp clamped corner, which is not a physical stress and keeps rising as the mesh is refined. A probe reading on the final design away from the drive (see the final design section) agrees with beam theory to about 3%, which supports using the hand calculation for the handle itself.</p>
     </div>
     <div class="tw-body">
       <p><strong>2. How do the FEM and hand-calculated displacements compare?</strong></p>
@@ -329,19 +329,21 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
     <div class="tw-fig-grid">
       <div><img src="{{ '/assets/images/wrench_fem_stress.png' | relative_url }}" alt="ANSYS normal stress contour for the final design at 600 in-lbf"><p class="tw-caption">Normal stress at T = 600 in-lbf</p></div>
       <div><img src="{{ '/assets/images/wrench_fem_deformation.png' | relative_url }}" alt="ANSYS total deformation contour for the final design at 600 in-lbf"><p class="tw-caption">Total deformation at T = 600 in-lbf</p></div>
+      <div><img src="{{ '/assets/images/wrench_fem_probe.png' | relative_url }}" alt="ANSYS probe reading of 35.7 ksi normal stress about 4.9 in from the drive"><p class="tw-caption">Probe reading away from the drive: 35.7 ksi at x = 4.9 in</p></div>
     </div>
     <div class="tw-table-wrap">
       <table class="tw-table">
         <thead><tr><th>Quantity</th><th>Hand calculation</th><th>FEM</th><th>Requirement</th></tr></thead>
         <tbody>
-          <tr><td>Max normal stress (ksi)</td><td class="tw-num">45.8</td><td class="tw-num">TODO</td><td>Fatigue SF ≥ 1.5 means σ ≤ 46.1</td></tr>
-          <tr><td>Load point deflection (in)</td><td class="tw-num">1.995</td><td class="tw-num">TODO</td><td>≥ 1.0</td></tr>
+          <tr><td>Max normal stress (ksi)</td><td class="tw-num">45.8</td><td class="tw-num">52.2 tension, −46.3 compression (peak at the drive)</td><td>Fatigue SF ≥ 1.5 means σ ≤ 46.1</td></tr>
+          <tr><td>Load point deflection (in)</td><td class="tw-num">1.995</td><td class="tw-num">2.014</td><td>≥ 1.0 <span class="tw-pass">✓</span></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="tw-todo">
-      <div class="tw-todo-title">TODO: check against the requirements</div>
-      Compare the FEM peak stress with the allowable stresses (static 65.0, fatigue 46.1 ksi). If the peak sits at a stress concentration near the drive and exceeds the fatigue limit, say so and explain (singularity versus real concentration), or adjust the design (thicker b or fillet).
+    <div class="tw-body">
+      <p><strong>Deflection.</strong> The FEM load point deflection is 2.014 in against 1.995 in from the hand calculation, a difference of 1.0%. The design meets the 1 in requirement with a wide margin, and the hand calculation is validated.</p>
+      <p><strong>Stress.</strong> The FEM peak is 52.2 ksi in tension and −46.3 ksi in compression, both at the junction between the handle and the drive. The compression value is within 1.2% of the hand calculation (45.8 ksi), while the tension peak is 14% higher. A probe reading about 4.9 in from the drive gives 35.7 ksi, 3.3% above the beam theory value of 34.6 ksi at that section, so the hand calculation describes the handle well away from the clamp.</p>
+      <p><strong>Safety factors at the FEM peak.</strong> Taking the 52.2 ksi peak at face value gives a static safety factor of 2.49 and a crack growth safety factor of 3.87, both above the required 2.0, and a fatigue safety factor of 1.33 against the required 1.5. The compression side gives a fatigue safety factor of 1.49. The tension peak sits at the sharp corner where the handle meets the clamped drive. No mesh-refinement study was run, so the peak is assumed to be a stress singularity of the idealized corner and not a converged physical stress. That assumption was not tested, so the fatigue requirement at the junction is not conclusively verified. Adding a fillet at the junction, or increasing the thickness b, would reduce the peak.</p>
     </div>
 
     <h3 class="tw-h3" id="cost-env">Weight, cost, and environmental factors</h3>
