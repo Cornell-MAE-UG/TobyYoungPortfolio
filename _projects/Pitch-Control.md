@@ -2,7 +2,7 @@
 layout: project
 title: Aircraft Pitch Control
 description: Building a state-space model of aircraft pitch with actuator, sensor, and turbulence dynamics
-image: /assets/images/aircraft-cover-image.png
+image: /assets/images/aircraft-cover-image.jpg
 ---
 
 <!--
