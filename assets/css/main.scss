@@ -14,3 +14,22 @@ img[src*="Tolomatic-IMA-55-integrated-servomotor-actuator"] {
   max-height: 200px;
   object-fit: contain;
 }
+
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  margin: 20px 0 35px 0;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
