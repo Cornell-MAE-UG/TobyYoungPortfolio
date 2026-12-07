@@ -116,7 +116,7 @@ image: /assets/images/aircraft-cover-image.jpg
     </p>
 
     <div class="ap-fig">
-      <img src="{{ '/assets/images/aircraft-cover-image.png' | relative_url }}" alt="Cover image for the Aircraft Pitch Control project">
+      <img src="{{ '/assets/images/aircraft-cover-image.jpg' | relative_url }}" alt="Cover image for the Aircraft Pitch Control project">
     </div>
 
     <div class="ap-stats">
