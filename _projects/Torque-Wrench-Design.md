@@ -73,6 +73,8 @@ image: /assets/images/torque-wrench-cover.png
   .tw-fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
   .tw-fig-slot { aspect-ratio: 4 / 3; border: 1.5px dashed #b8c9b0; border-radius: 6px; background: #fbfcfa; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-size: 13px; color: #7a8c6e; }
   .tw-caption { font-size: 12.5px; color: #7a8c6e; margin-top: 0.4rem; }
+  .tw-fig { max-width: 760px; margin: 1rem 0; }
+  .tw-fig img, .tw-fig-grid img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #d4dece; display: block; }
 
   @media (max-width: 900px) {
     main.container { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
@@ -253,12 +255,9 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
     <div class="tw-body">
       <p>With the width limited to at least the 3/8 in drive, only the two low-modulus, high-toughness materials meet the deflection requirement, and TMZF scores highest. The steels fail because their higher stiffness makes 1 in of deflection unreachable inside the allowed length and width.</p>
     </div>
-    <div class="tw-todo">
-      <div class="tw-todo-title">TODO</div>
-      <ul>
-        <li>Add the bar chart of scores from the script (figure caption: "Material scores from <code>wrench_screening.m</code>")</li>
-        <li>Optionally link the script file (<code>/assets/files/wrench_screening.m</code>) or paste it in a collapsed block</li>
-      </ul>
+    <div class="tw-fig">
+      <img src="{{ '/assets/images/script_scores_chart.png' | relative_url }}" alt="Bar chart of material scores from the MATLAB screening script">
+      <p class="tw-caption">Material scores from <code>wrench_screening.m</code> (0 = fails a hard requirement)</p>
     </div>
   </section>
 
@@ -272,24 +271,24 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
       <table class="tw-table">
         <thead><tr><th>Quantity</th><th>Hand calculation</th><th>FEM (ANSYS)</th><th>Difference</th></tr></thead>
         <tbody>
-          <tr><td>Max normal stress (ksi)</td><td class="tw-num">35.56</td><td class="tw-num">TODO</td><td class="tw-num">TODO</td></tr>
-          <tr><td>Load point deflection (in)</td><td class="tw-num">0.421</td><td class="tw-num">TODO</td><td class="tw-num">TODO</td></tr>
+          <tr><td>Max normal stress (ksi)</td><td class="tw-num">35.56</td><td class="tw-num">96.2 (peak at the drive); TODO mid-handle value</td><td class="tw-num">+170% at the peak; TODO at mid-handle</td></tr>
+          <tr><td>Load point deflection (in)</td><td class="tw-num">0.421</td><td class="tw-num">0.467</td><td class="tw-num">+10.9%</td></tr>
         </tbody>
       </table>
     </div>
     <div class="tw-fig-grid">
-      <div><div class="tw-fig-slot">TODO: ANSYS total deformation contour, baseline</div><p class="tw-caption">Baseline FEM deformation</p></div>
-      <div><div class="tw-fig-slot">TODO: ANSYS normal stress contour, baseline</div><p class="tw-caption">Baseline FEM normal stress</p></div>
+      <div><img src="{{ '/assets/images/baseline_fem_deformation.png' | relative_url }}" alt="ANSYS total deformation contour for the baseline M42 wrench"><p class="tw-caption">Baseline FEM deformation</p></div>
+      <div><img src="{{ '/assets/images/baseline_fem_stress.png' | relative_url }}" alt="ANSYS normal stress contour for the baseline M42 wrench"><p class="tw-caption">Baseline FEM normal stress</p></div>
     </div>
 
     <h3 class="tw-h3">Questions</h3>
-    <div class="tw-todo">
-      <div class="tw-todo-title">TODO: 1. How do the FEM and hand-calculated maximum normal stresses compare?</div>
-      Points to cover: whether FEM peak is higher; stress concentration where the handle meets the clamped drive (beam theory has none); mesh refinement near that corner; singularity at a sharp clamped edge; where the hand value matches (away from the clamp).
+    <div class="tw-body">
+      <p><strong>1. How do the FEM and hand-calculated maximum normal stresses compare?</strong></p>
+      <p>They differ significantly. The hand calculation gives a maximum normal stress of 35.56 ksi, while the FEM maximum is 96.2 ksi (with a minimum of −81.3 ksi), about 2.7 times higher. The difference is local. Beam theory assumes a uniform bending stress along the handle and no stress concentrations, but in the FEM model the handle joins the drive at a sharp corner, where the stress rises sharply. Beam bending alone would also give equal tension and compression, and the asymmetry in the FEM result shows the peaks come from the junction and not from bending. Away from the drive, at mid-handle, the FEM stress is TODO ksi, which is within TODO% of the hand value, so the hand calculation describes the handle itself well.</p>
     </div>
-    <div class="tw-todo">
-      <div class="tw-todo-title">TODO: 2. How do the FEM and hand-calculated displacements compare?</div>
-      Points to cover: percent difference; beam theory assumes a rigid clamp and ignores shear deformation; the FEM includes the compliance of the drive and clamped region; effect of the thin versus long handle.
+    <div class="tw-body">
+      <p><strong>2. How do the FEM and hand-calculated displacements compare?</strong></p>
+      <p>They agree reasonably well. The FEM load point deflection is 0.467 in, compared with 0.421 in from the hand calculation, a difference of 10.9%. The hand calculation treats the handle as a cantilever with a perfectly rigid clamp at its root and ignores shear deformation. In the FEM model the load is carried through the drive, which is fixed only over its upper 0.4 in, so the joint between the drive and the handle adds some flexibility. The slender handle (length about 35 times its width) means shear deformation is a minor contribution, so the clamp compliance explains most of the difference.</p>
     </div>
   </section>
 
@@ -300,8 +299,8 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
 
     <h3 class="tw-h3" id="cad">CAD model</h3>
     <div class="tw-fig-grid">
-      <div><div class="tw-fig-slot">TODO: isometric CAD view with all key dimensions (L, h, b, drive size, 0.4 in clamped zone)</div><p class="tw-caption">Final design, dimensioned</p></div>
-      <div><div class="tw-fig-slot">TODO: second view (side or drive close-up)</div><p class="tw-caption">Drive detail</p></div>
+      <div><img src="{{ '/assets/images/wrench_cad_iso.png' | relative_url }}" alt="Dimensioned CAD model of the final torque wrench design"><p class="tw-caption">Final design, dimensioned</p></div>
+      <div><img src="{{ '/assets/images/wrench_cad_drive.png' | relative_url }}" alt="Close-up CAD view of the 3/8 in drive"><p class="tw-caption">Drive detail</p></div>
     </div>
 
     <h3 class="tw-h3" id="material">Material and properties</h3>
@@ -322,14 +321,14 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
 
     <h3 class="tw-h3">Loads and boundary conditions</h3>
     <div class="tw-fig-grid">
-      <div><div class="tw-fig-slot">TODO: diagram of the FEM setup: fixed support on the drive's upper 0.4 in, 30 lbf force on the end face along h</div><p class="tw-caption">Boundary conditions applied in ANSYS</p></div>
+      <div><img src="{{ '/assets/images/wrench_bc_diagram.png' | relative_url }}" alt="ANSYS setup showing the fixed support on the drive and the 30 lbf force on the handle end"><p class="tw-caption">Boundary conditions applied in ANSYS</p></div>
     </div>
     <div class="tw-body"><p>The wrench is clamped over the upper 0.4 in of the drive, and a 30 lbf force (600 in-lbf ÷ 20 in) is applied to the end face of the handle, perpendicular to the width h. TODO: mention mesh size and any bonded contacts or merged bodies.</p></div>
 
     <h3 class="tw-h3" id="fem">FEM results</h3>
     <div class="tw-fig-grid">
-      <div><div class="tw-fig-slot">TODO: contour plot of maximum normal stress</div><p class="tw-caption">Normal stress at T = 600 in-lbf</p></div>
-      <div><div class="tw-fig-slot">TODO: total deformation contour</div><p class="tw-caption">Total deformation at T = 600 in-lbf</p></div>
+      <div><img src="{{ '/assets/images/wrench_fem_stress.png' | relative_url }}" alt="ANSYS normal stress contour for the final design at 600 in-lbf"><p class="tw-caption">Normal stress at T = 600 in-lbf</p></div>
+      <div><img src="{{ '/assets/images/wrench_fem_deformation.png' | relative_url }}" alt="ANSYS total deformation contour for the final design at 600 in-lbf"><p class="tw-caption">Total deformation at T = 600 in-lbf</p></div>
     </div>
     <div class="tw-table-wrap">
       <table class="tw-table">
