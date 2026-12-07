@@ -2,7 +2,7 @@
 layout: project
 title: Fluid-Mechanical Dissection
 description: Taking Apart a Weed Wacker
-image: 
+image: /assets/images/weed-wacker-cover.png
 ---
 # Fluid-Mechanical Dissection
 
