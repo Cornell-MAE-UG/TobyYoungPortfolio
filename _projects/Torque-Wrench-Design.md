@@ -28,6 +28,10 @@ image: /assets/images/torque-wrench-cover.png
   .tw-toc a:hover { color: #2a3328; border-left-color: #8aab7e; }
   .tw-toc a.tw-toc-sub { padding-left: 1.5rem; font-size: 12.5px; color: #7a8c6e; }
 
+  /* Applied by the script when the contents nav moves under the project image */
+  .tw-layout.tw-moved { grid-template-columns: minmax(0, 1fr); }
+  .tw-toc.tw-toc-moved { margin-top: 1.5rem; width: 100%; max-height: calc(100vh - 3rem); overflow-y: auto; }
+
   /* Header */
   .tw-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #7a8c6e; margin: 0 0 0.5rem; }
   .tw-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; margin: 0 0 0.75rem; }
@@ -44,7 +48,7 @@ image: /assets/images/torque-wrench-cover.png
   .tw-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a8c6e; margin: 0 0 0.35rem; }
   .tw-h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; font-weight: 400; margin: 0 0 1rem; line-height: 1.2; }
   .tw-h3 { font-size: 1.05rem; font-weight: 600; color: #2a3328; margin: 1.75rem 0 0.5rem; }
-  .tw-body { font-size: 16px; line-height: 1.75; color: #2e3830; max-width: 860px; }
+  .tw-body { font-size: 16px; line-height: 1.75; color: #2e3830; max-width: 1100px; }
   .tw-body p { margin: 0 0 0.9rem; }
   .tw-body ul, .tw-body ol { margin: 0 0 0.9rem; padding-left: 1.4rem; }
   .tw-body li { margin-bottom: 0.35rem; }
@@ -331,7 +335,6 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
     <div class="tw-fig-grid">
       <div><img src="{{ '/assets/images/wrench_fem_stress.png' | relative_url }}" alt="ANSYS normal stress contour for the final design at 600 in-lbf"><p class="tw-caption">Normal stress at T = 600 in-lbf</p></div>
       <div><img src="{{ '/assets/images/wrench_fem_deformation.png' | relative_url }}" alt="ANSYS total deformation contour for the final design at 600 in-lbf"><p class="tw-caption">Total deformation at T = 600 in-lbf</p></div>
-      <div><img src="{{ '/assets/images/wrench_fem_probe.png' | relative_url }}" alt="ANSYS probe reading of 35.7 ksi normal stress about 4.9 in from the drive"><p class="tw-caption">Probe reading away from the drive: 35.7 ksi at x = 4.9 in</p></div>
     </div>
     <div class="tw-table-wrap">
       <table class="tw-table">
@@ -392,3 +395,41 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
   </main>
 </div><!-- end layout -->
 </div><!-- end tw-page -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var page = document.querySelector('.tw-page');
+  var layout = document.querySelector('.tw-layout');
+  var toc = document.querySelector('.tw-toc');
+  if (!page || !layout || !toc) { return; }
+
+  // Find the project image that the layout places beside the page content
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('img'));
+  var hero = null;
+  for (var i = 0; i < imgs.length; i++) {
+    if (!page.contains(imgs[i]) && imgs[i].getBoundingClientRect().width > 120) { hero = imgs[i]; break; }
+  }
+  console.log('[toc] images on page:', imgs.length, '| hero image:', hero ? hero.getAttribute('src') : 'none');
+  if (!hero) { return; }
+
+  // Climb to the column that holds the image (a sibling branch of the page content)
+  var col = hero;
+  while (col.parentElement && !col.parentElement.contains(page)) { col = col.parentElement; }
+  var colRight = col.getBoundingClientRect().right;
+  var pageLeft = page.getBoundingClientRect().left;
+  console.log('[toc] image column right edge:', Math.round(colRight), '| content left edge:', Math.round(pageLeft));
+  if (colRight > pageLeft + 8) { console.log('[toc] image is not in a left column, leaving nav in place'); return; }
+
+  if (col === hero) {
+    var wrap = document.createElement('div');
+    hero.parentElement.insertBefore(wrap, hero);
+    wrap.appendChild(hero);
+    col = wrap;
+  }
+  col.style.alignSelf = 'stretch';
+  col.appendChild(toc);
+  toc.classList.add('tw-toc-moved');
+  layout.classList.add('tw-moved');
+  console.log('[toc] moved under image, column:', col.tagName, col.className);
+});
+</script>
