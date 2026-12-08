@@ -12,8 +12,6 @@ image: /assets/images/aircraft-cover-image.jpg
   .pdf-link { font-size: 14px; margin: 0.5rem 0 1.5rem; }
 </style>
  
-<img src="{{ '/assets/images/aircraft-cover-image.jpg' | relative_url }}" alt="Aircraft Pitch Control cover image" style="max-width: 760px; width: 100%; height: auto; border-radius: 6px; margin-bottom: 1.5rem;">
- 
 <object class="pdf-embed" data="{{ '/assets/pdfs/MAE_3260_Pitch_Perfect_Report.pdf' | relative_url }}" type="application/pdf">
   <p>Your browser can't display the PDF inline. <a href="{{ '/assets/pdfs/MAE_3260_Pitch_Perfect_Report.pdf' | relative_url }}">Open the report</a>.</p>
 </object>
