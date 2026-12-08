@@ -2,6 +2,8 @@
 layout: project
 title: Coffee Table
 description: Handmade furniture — designed in Fusion 360, built in pine
+season: Summer
+year: 2026
 image: /assets/images/Finished-Coffee-Table.jpeg
 ---
 

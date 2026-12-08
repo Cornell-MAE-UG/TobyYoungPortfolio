@@ -7,8 +7,18 @@ permalink: /projects/
 <style>
   .gallery-container {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     padding: 2rem;
+  }
+
+  .semester-heading {
+    width: 100%;
+    max-width: 960px;
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #ddd;
+    font-size: 1.4rem;
   }
 
   .project-gallery {
@@ -62,17 +72,28 @@ permalink: /projects/
   }
 </style>
 
+{% assign years = site.projects | map: "year" | uniq | sort %}
+{% assign seasons = "Spring,Summer,Fall" | split: "," %}
+
 <div class="gallery-container">
-  <div class="project-gallery">
-    {% for project in site.projects %}
-      <div class="gallery-item">
-        <a href="{{ project.url | relative_url }}">
-          <div class="gallery-item-img">
-            <img src="{{ project.image | relative_url }}" alt="{{ project.title }}" />
-          </div>
-          <p>{{ project.title }}</p>
-        </a>
-      </div>
+  {% for year in years %}
+    {% for season in seasons %}
+      {% assign items = site.projects | where: "year", year | where: "season", season %}
+      {% if items.size > 0 %}
+    <h2 class="semester-heading">{{ season }} {{ year }}</h2>
+    <div class="project-gallery">
+      {% for project in items %}
+        <div class="gallery-item">
+          <a href="{{ project.url | relative_url }}">
+            <div class="gallery-item-img">
+              <img src="{{ project.image | relative_url }}" alt="{{ project.title }}" />
+            </div>
+            <p>{{ project.title }}</p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+      {% endif %}
     {% endfor %}
-  </div>
+  {% endfor %}
 </div>

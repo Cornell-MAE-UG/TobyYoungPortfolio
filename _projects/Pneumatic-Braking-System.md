@@ -2,6 +2,8 @@
 layout: project
 title: Pneumatic Braking System
 description: Frictional Brakes on Cornell Hyperloop
+season: Spring
+year: 2026
 image: assets/images/C-Bracket-Brakes-CAD-1.png
 ---
 

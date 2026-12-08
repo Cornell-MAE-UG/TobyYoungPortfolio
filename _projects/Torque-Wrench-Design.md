@@ -2,6 +2,8 @@
 layout: project
 title: Torque Wrench Design
 description: Design Project — MAE3270
+season: Fall
+year: 2026
 image: /assets/images/torque-wrench-cover.png
 ---
 

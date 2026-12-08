@@ -2,6 +2,8 @@
 layout: project
 title: Actuator Height/Weight Optimization Problem
 description: Design and Optimization Problem
+season: Fall
+year: 2025
 technologies: 
 image: /assets/images/Tolomatic-IMA-55-integrated-servomotor-actuator.jpg
 ---

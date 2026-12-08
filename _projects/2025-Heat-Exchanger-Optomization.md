@@ -2,6 +2,8 @@
 layout: project
 title: Heat Exchanger Optimization
 description: Heat Exchanger Analysis and Optimization
+season: Fall
+year: 2025
 technologies: [Heat Exchanger, Fluid Pumps]
 image: assets/images/Parallel-Flow-Setup.jpg
 ---

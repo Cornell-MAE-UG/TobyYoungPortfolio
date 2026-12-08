@@ -2,6 +2,8 @@
 layout: project
 title: Fluid-Mechanical Dissection
 description: Taking Apart a Weed Wacker
+season: Fall
+year: 2026
 image: /assets/images/weed-wacker-cover.png
 ---
 # Fluid-Mechanical Dissection

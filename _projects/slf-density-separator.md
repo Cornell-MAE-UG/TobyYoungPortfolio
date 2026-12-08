@@ -2,6 +2,8 @@
 layout: project
 title: SLF Density Separator
 description: Design and Optimization Problem — MAE2250
+season: Spring
+year: 2026
 image: /assets/images/SLF_Den__Sep__CAD.png
 ---
 
