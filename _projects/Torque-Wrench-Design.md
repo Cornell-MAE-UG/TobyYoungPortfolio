@@ -222,7 +222,7 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
         <tbody>
           <tr><td>Length L</td><td class="tw-num">8 to 20 in</td><td>Practical wrench length; longer handles deflect more but weigh more</td></tr>
           <tr><td>Width h</td><td class="tw-num">0.5 to 1.0 in</td><td>At least as wide as the 3/8 in drive</td></tr>
-          <tr><td>Thickness b</td><td class="tw-num">0.25 to 1.5 in</td><td>TODO: state your reason for this range</td></tr>
+          <tr><td>Thickness b</td><td class="tw-num">0.25 to 1.5 in</td><td>At least 0.25in thick so the user would have a comfortable enough grip on the wrench</td></tr>
           <tr><td>Crack geometry factor F</td><td class="tw-num">1.12</td><td>Reproduces the baseline crack safety factor of 1.06</td></tr>
           <tr><td>Fatigue strength</td><td class="tw-num">Granta, 10⁷ cycles</td><td>Conservative, since the requirement is 10⁵ cycles</td></tr>
         </tbody>
