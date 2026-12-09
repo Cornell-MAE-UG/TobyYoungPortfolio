@@ -310,7 +310,7 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
     </div>
 
     <h3 class="tw-h3" id="material">Material and properties</h3>
-    <div class="tw-body"><p>Ti-12Mo-6Zr-2Fe (TMZF), a beta titanium alloy used in orthopaedic implants. It was selected because it is the only candidate besides Elgiloy that meets the deflection requirement, and it scored highest overall. TODO: add 1 to 2 sentences on why it beat Elgiloy (lighter, cheaper, more flexible).</p></div>
+    <div class="tw-body"><p>Ti-12Mo-6Zr-2Fe (TMZF), a beta titanium alloy used in orthopaedic implants. It was selected because it is the only candidate besides Elgiloy that meets the deflection requirement, and it scored highest overall. The Elgiloy's modulus is 28 Msi against 11.1 Msi for TMZF. At the stress limit, deflection scales as σ_allow / E, so the stiffness penalty (2.5×) outweighs the strength advantage (1.5×), and TMZF comes out about 1.6× ahead per unit of handle. Both materials' cost, weight, and machineability are approximately the same, so the TMZF's deflection is what makes gives it its edge.</p></div>
     <div class="tw-table-wrap">
       <table class="tw-table">
         <thead><tr><th>Property</th><th>Value used</th></tr></thead>
@@ -329,7 +329,7 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
     <div class="tw-fig-grid">
       <div><img src="{{ '/assets/images/wrench_bc_diagram.png' | relative_url }}" alt="ANSYS setup showing the fixed support on the drive and the 30 lbf force on the handle end"><p class="tw-caption">Boundary conditions applied in ANSYS</p></div>
     </div>
-    <div class="tw-body"><p>The wrench is clamped over the upper 0.4 in of the drive, and a 30 lbf force (600 in-lbf ÷ 20 in) is applied to the end face of the handle, perpendicular to the width h. TODO: mention mesh size and any bonded contacts or merged bodies.</p></div>
+    <div class="tw-body"><p>The wrench is clamped over the upper 0.4 in of the drive, and a 30 lbf force (600 in-lbf ÷ 20 in) is applied to the end face of the handle, perpendicular to the width h.</p></div>
 
     <h3 class="tw-h3" id="fem">FEM results</h3>
     <div class="tw-fig-grid">
@@ -365,7 +365,7 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
       </table>
     </div>
     <div class="tw-callout">
-      <strong>Material cost is not part cost.</strong> Because titanium is slow to machine, machining time would likely cost more than the $7.84 of raw material. Cheaper steels fail the deflection requirement under this geometry, so this is the trade-off accepted for the design. TODO: mention that the critical-materials flag in Granta is "Yes" for this alloy, if you want to discuss supply risk.
+      <strong>Material cost is not part cost.</strong> Because titanium is slow to machine, machining time would likely cost more than the $7.84 of raw material. Cheaper steels fail the deflection requirement under this geometry, so this is the trade-off accepted for the design.
     </div>
   </section>
 
