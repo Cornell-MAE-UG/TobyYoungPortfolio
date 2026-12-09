@@ -375,20 +375,20 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
     <h2 class="tw-h2">Reflection</h2>
 
     <div class="tw-todo">
-      <div class="tw-todo-title">TODO: 1. Other factors for a design you would manufacture and sell</div>
-      A few lines each. Ideas: calibration accuracy and repeatability, scale readability and aesthetics, ergonomics of the grip, tolerance and manufacturing cost, titanium supply and price volatility, end-of-life recycling, safety if the handle overloads, standards (ISO 6789).
+      <div class="tw-todo-title">1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?</div>
+      If I were going to manufacture and sell a wrench, I'd first understand the quantity I aim to produce because this informs the supplier and machinery decisions I make. Minimizing scrap material is also essential to the design because it reduces cost and environmental impact. For example, I would design the wrench to maximize how many fit on one titanium block, or reuse the titanium scrap and chips. As for safety, I'd eliminate any sharp corners a user could cut themselves on and design an ergonomic handle. A rubber handle might improve comfort and add safety by guarding against unlikely electrocution.
     </div>
     <div class="tw-todo">
-      <div class="tw-todo-title">TODO: 2. Additional information, knowledge, and skills needed</div>
-      Ideas: real S-N data at 10⁵ cycles instead of 10⁷, a detailed model of the drive and indicator bar, stress concentrations and fillets, manufacturing process and tolerance, cost modeling (machining time, tooling), calibration and testing procedure.
+      <div class="tw-todo-title">2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?</div>
+      I'd seek out the specific machinery needed to cut and work with titanium. On the business side, I'd want to understand current wrench demand to inform my intended supply and learn the titanium supplier landscape to find the right supplier for my needs. To create the wrench properly, I'd need to be comfortable with the necessary machines, such as a CNC mill and belt grinder. Becoming adept at chamfering sharp corners, among other machine skills, would also be vital. I'd also become familiar with the safety procedures specific to titanium, since it differs from materials I have used previously, such as aluminum. For example, titanium dust is combustible and burns violently.
     </div>
     <div class="tw-todo">
-      <div class="tw-todo-title">TODO: 3. How would you acquire it, beyond Google and AI?</div>
-      Ideas: ASM Handbook and materials databases, standards (ASTM, ISO), supplier datasheets, experts at a tool manufacturer, machinist and materials engineers, lab testing, courses and professional societies.
+      <div class="tw-todo-title">3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information? </div>
+      I'd start with the plentiful resources at Cornell, such as professors and even peers. I'd learn from a machine shop expert and earn red, green, and blue apron certifications to get full machine shop access. To work with the correct titanium alloy, I'd reach out to its maker, who is listed in Granta, to find out where to purchase it in bulk.
     </div>
     <div class="tw-todo">
-      <div class="tw-todo-title">TODO: 4. Why is lifelong learning essential, and how will you approach it?</div>
-      Ideas: tools and standards change; moving from hand calculations to FEM and back as a check; a specific habit (reading, projects, mentors) that you will actually do.
+      <div class="tw-todo-title">4. As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?</div>
+      Lifelong learning is essential for engineers because they constantly create new solutions. As technology, materials, manufacturing processes, and environmental standards evolve, engineers must continuously adapt and develop knowledge to keep up with new challenges. An engineer who stops learning risks maintaining outdated processes and overlooking more effective solutions. In my career, I'll keep using my peers as resources and learn from how they work. I'm naturally curious, and as I make my own methods and processes more efficient, I'll keep finding new ways of doing things. Asking questions is the simplest way to keep learning.
     </div>
   </section>
 
