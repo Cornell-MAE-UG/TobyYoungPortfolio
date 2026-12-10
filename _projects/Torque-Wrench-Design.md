@@ -116,7 +116,7 @@ image: /assets/images/torque-wrench-cover.png
     <p class="tw-subtitle">
       A non-ratcheting, 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf, designed with hand calculations, a MATLAB screening tool, Granta material data, and finite element analysis in ANSYS.
     </p>
-    <p class="tw-caption">Worked with: TODO (name, or "worked individually")</p>
+    <p class="tw-caption">Worked with: Mateo Garces, mag497, https://mateogarces497.github.io/projects/torque-wrench-design.html</p>
 
     <div class="tw-stats">
       <div class="tw-stat"><div class="tw-stat-num">TMZF Ti</div><div class="tw-stat-label">Material (Ti-12Mo-6Zr-2Fe beta titanium)</div></div>
