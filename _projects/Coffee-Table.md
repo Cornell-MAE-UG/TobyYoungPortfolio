@@ -694,6 +694,7 @@ image: /assets/images/Finished-Coffee-Table.jpeg
         <p class="ct-section-label">Final result</p>
         <h2 class="ct-section-title">Complete and stained</h2>
         <div class="ct-body">
+          <p>The finished 48" × 24" × 18" table pairs the curved pine legs with a butcher block top, finished with a hand-applied wood stain.</p>
         </div>
 
         <div class="ct-photo-grid">

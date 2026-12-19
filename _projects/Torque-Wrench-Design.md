@@ -74,8 +74,8 @@ hide_image: true
   .tw-step-desc { font-size: 14px; color: #5a6a54; line-height: 1.55; }
 
   /* Placeholders for things still to add */
-  .tw-todo { border: 1.5px dashed #b8c9b0; border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; background: #fbfcfa; font-size: 14.5px; line-height: 1.65; color: #5a6a54; max-width: 860px; }
-  .tw-todo-title { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #a0753a; margin-bottom: 0.4rem; }
+  .tw-todo { border: 1px solid #d4dece; border-left: 3px solid #8aab7e; border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; background: #fbfcfa; font-size: 14.5px; line-height: 1.65; color: #5a6a54; max-width: 860px; }
+  .tw-todo-title { font-family: 'DM Mono', monospace; font-size: 13.5px; letter-spacing: 0; color: #2a3328; font-weight: 600; margin-bottom: 0.4rem; }
   .tw-todo ul { margin: 0.3rem 0 0; padding-left: 1.3rem; }
   .tw-fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
   .tw-fig-slot { aspect-ratio: 4 / 3; border: 1.5px dashed #b8c9b0; border-radius: 6px; background: #fbfcfa; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-size: 13px; color: #7a8c6e; }
@@ -243,7 +243,7 @@ r.cost   = r.weight .* m.cost;               % USD</pre>
         </tbody>
       </table>
     </div>
-    <p class="tw-caption">Overall score = 1 + 9 × Σ (weight × sub-score). Machinability is rated from Granta's machining speed, using alloy-family ease of machining as a guide: titanium alloys are "difficult", stainless steels "moderate". TODO: update the weights above if you change them in section 3 of the script.</p>
+    <p class="tw-caption">Overall score = 1 + 9 × Σ (weight × sub-score). Machinability is rated from Granta's machining speed, using alloy-family ease of machining as a guide: titanium alloys are "difficult", stainless steels "moderate".</p>
 
     <h3 class="tw-h3">Screening results</h3>
     <div class="tw-table-wrap">

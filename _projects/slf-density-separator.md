@@ -509,11 +509,11 @@ image: /assets/images/SLF_Den__Sep__CAD.png
     A sugar water–based separation system that removes Spotted Lanternfly from mechanically harvested grapes at the point of collection.
   </p>
 
-  <a class="slf-context-link" href="#">
+  <a class="slf-context-link" href="{{ '/projects/' | relative_url }}">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
       <path d="M3 8h10M9 4l4 4-4 4"/>
     </svg>
-    MAE2250 Overall Project
+    All Projects
   </a>
 
   <p class="slf-toc-label">Milestones</p>

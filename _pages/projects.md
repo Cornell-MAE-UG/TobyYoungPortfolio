@@ -72,8 +72,8 @@ permalink: /projects/
   }
 </style>
 
-{% assign years = site.projects | map: "year" | uniq | sort %}
-{% assign seasons = "Spring,Summer,Fall" | split: "," %}
+{% assign years = site.projects | map: "year" | uniq | sort | reverse %}
+{% assign seasons = "Fall,Summer,Spring" | split: "," %}
 
 <div class="gallery-container">
   {% for year in years %}
@@ -88,7 +88,7 @@ permalink: /projects/
             <div class="gallery-item-img">
               <img src="{{ project.image | relative_url }}" alt="{{ project.title }}" />
             </div>
-            <p>{{ project.title }}</p>
+            <p>{{ project.title }}<small style="display:block;color:#777;font-size:12px;">{{ project.description }}</small></p>
           </a>
         </div>
       {% endfor %}
