@@ -5,15 +5,12 @@ description: Project for Cornell Hyperloop
 season: Fall
 year: 2026
 technologies: [SolidWorks, ANSYS, 3D Printing, Machining]
-image: /assets/images/LIM-Mount-Ansys-FOS.png
+image: /assets/images/Variable-Height-LIM-Mount-Cover.png
 ---
 
 Cornell Hyperloop's pod uses a linear induction motor (LIM) for propulsion. I redesigned the LIM mounting hardware so the motor can be adjusted relative to the track, serviced easily, and cooled.
 
 ## Mount Design
-
-![LIM mount CAD]({{ "/assets/images/LIM-Mount-CAD.png" | relative_url }}){: .inline-image-r style="width: 350px"}
-
 - **Variable height from track**, so the air gap can be tuned
 - **Gaps left for cooling integration**
 - **Plastic cover** to protect the LIM
