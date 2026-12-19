@@ -5,7 +5,7 @@ description: Project for Cornell Hyperloop
 season: Fall
 year: 2026
 technologies: [SolidWorks, ANSYS, 3D Printing, Machining]
-image: /assets/images/Variable-Height-LIM-Mount-Cover.png
+image: /assets/images/LIM-Mount-V3.png
 ---
 
 <style>
@@ -37,6 +37,14 @@ image: /assets/images/Variable-Height-LIM-Mount-Cover.png
   .steps li::before { content: counter(step); flex: 0 0 1.8rem; height: 1.8rem; line-height: 1.8rem; text-align: center; border-radius: 50%; background: #3a3f58; color: #fff; font-size: 0.85rem; font-weight: 700; }
   .steps li:last-child { border-bottom: none; }
 
+  .goals { background: #eceef5; border-radius: 8px; padding: 0.9rem 1.2rem 0.4rem; margin: 1rem 0; }
+  .ver { border: 1px solid #d0d4e0; border-radius: 10px; padding: 1.1rem 1.3rem 0.4rem; margin: 1.5rem 0; background: #fff; }
+  .ver h3 { margin: 0 0 0.5rem; font-size: 1.2rem; color: #3a3f58; }
+  .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 99px; margin: 0 6px 6px 0; }
+  .tag-bad { background: #fbe4e0; color: #a8442f; }
+  .tag-good { background: #e0f0e0; color: #3a7d44; }
+  .tag-wip { background: #fff0cf; color: #9a6a10; }
+  .ver img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.13); display: block; }
   @media (max-width: 700px) { .sbs { grid-template-columns: 1fr; } }
 </style>
 
@@ -51,18 +59,54 @@ image: /assets/images/Variable-Height-LIM-Mount-Cover.png
   <div class="stat-box"><div class="val">Fall 2026</div><div class="lbl">Cornell Hyperloop</div></div>
 </div>
 
-<h2>Mount Design</h2>
-<div class="sbs">
-  <div>
-    <img src="{{ '/assets/images/Variable-Height-LIM-Mount-Cover.png' | relative_url }}" alt="LIM mount CAD">
-    <p class="img-caption">LIM mount assembly</p>
-  </div>
+<h2>Design Goals</h2>
+<div class="goals">
   <ul>
-    <li><strong>Variable height from track</strong>, so the air gap can be tuned</li>
-    <li><strong>Gaps left for cooling</strong> integration</li>
-    <li><strong>Plastic cover</strong> to protect the LIM</li>
-    <li><strong>Mounted on the bottom rungs</strong> of the chassis</li>
+    <li><strong>Support the LIM</strong> under propulsion loads</li>
+    <li><strong>Stay out of the way of the cooling system</strong></li>
+    <li><strong>Adjustable height:</strong> 3 mm to 6 mm above the track</li>
+    <li><strong>Keep the LIM level</strong> to the track at every height</li>
   </ul>
+</div>
+<p>The hard part is an adjustment that is strong enough to carry the LIM, holds its height without rattling out of position, and keeps the LIM level. I considered a rack and pinion and linear guide rails, and my main questions were strength, whether they hold a set height, and whether I could source the right parts.</p>
+
+<h2>Design Process</h2>
+
+<div class="ver">
+  <h3>Version 1: Original</h3>
+  <span class="tag tag-good">Clears cooling</span><span class="tag tag-bad">Too high (~150-200 mm from track)</span>
+  <div class="sbs">
+    <img src="{{ '/assets/images/LIM-Mount-V1.png' | relative_url }}" alt="LIM mount version 1">
+    <p>The first design sits a few inches above the track, well outside the 3-6 mm target, but it leaves the cooling system completely unobstructed.</p>
+  </div>
+</div>
+
+<div class="ver">
+  <h3>Version 2: Low, fixed height</h3>
+  <span class="tag tag-good">~25-50 mm from track</span><span class="tag tag-bad">Blocks cooling</span><span class="tag tag-bad">Fixed height</span>
+  <div class="sbs">
+    <img src="{{ '/assets/images/LIM-Mount-V2.png' | relative_url }}" alt="LIM mount version 2">
+    <p>This version sits much lower, and washers on the four corner screws can bring it down to about 6 mm. It interferes with the cooling system, though. If the pod's wheels can sit deeper in the pod, this design becomes viable, but an adjustable version is better for future pod iterations.</p>
+  </div>
+  <div class="img-full">
+    <img src="{{ '/assets/images/LIM-Mount-V2-Markup.png' | relative_url }}" alt="Version 2 with end bracket flagged for redesign">
+    <p class="img-caption">Design review: end bracket flagged for redesign</p>
+  </div>
+</div>
+
+<div class="ver">
+  <h3>Version 3: Adjustable height, clear of cooling</h3>
+  <span class="tag tag-good">Adjustable height</span><span class="tag tag-good">Clears cooling</span><span class="tag tag-wip">Going on the pod</span>
+  <div class="sbs">
+    <img src="{{ '/assets/images/Variable-Height-LIM-Mount-Cover.png' | relative_url }}" alt="LIM mount version 3">
+    <p>On 11/4 I reworked Version 2 into a variable-height mount that leaves gaps for the cooling system. This is the design I expect to go on the pod.</p>
+  </div>
+</div>
+
+<h2>Cooling Integration</h2>
+<div class="img-full">
+  <img src="{{ '/assets/images/LIM-Mount-Cooling.png' | relative_url }}" alt="Cooling system mounted above the LIM mount">
+  <p class="img-caption">Cooling system sitting above the mount</p>
 </div>
 
 <h2>LIM Cover with Access Port</h2>
