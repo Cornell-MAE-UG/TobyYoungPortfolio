@@ -107,6 +107,14 @@ image: /assets/images/LIM-Mount-V3.png
 
 <h2>LIM Cover with Access Port</h2>
 <div class="sbs">
+  <div>
+    <img src="{{ '/assets/images/LIM-Core.png' | relative_url }}" alt="Custom LIM core built from stacked metal sheets">
+    <p class="img-caption">Our custom LIM so far: stacked metal sheets held together by threaded rods</p>
+  </div>
+  <p>The LIM is built from a stack of thin metal sheets clamped together by threaded rods. Taking those rods out to get at the motor would mean disassembling the whole stack, so a cover that bolts directly over the LIM would make every repair a teardown. I designed the cover with a removable access port so the LIM can be serviced without touching the hardware that holds the sheets together.</p>
+</div>
+
+<div class="sbs">
   <ul>
     <li>Thin, heat-resistant plastic cover protects the LIM</li>
     <li>Removable, so the LIM can be serviced without removing the bolts that hold the metal sheets together</li>
