@@ -899,7 +899,6 @@ loader.load(
     });
 
     scene.add(model);
-    window.__ctModel = model; // temporary debug handle — remove later
     model.updateMatrixWorld(true);
 
     // Capture the model's rotation ONCE, synchronously, before any of the
@@ -996,80 +995,7 @@ loader.load(
       screwMeshes.push(...g);
     });
 
-    // DIAGNOSTIC ONLY — no mutation. The previous version of this block
-    // reassigned any legScrapMesh within 0.05 of a screw into that screw's
-    // group, on the guess that it was a misclassified shaft. But a genuine
-    // connector-block face is ALSO close to its own screw's head (that's
-    // where the screw enters), so proximity alone can't distinguish
-    // "this is a shaft" from "this is the block face the screw is driven
-    // into" — and the console counts (32 of 64 legScrapMeshes reassigned)
-    // confirm it grabbed a mix of both. Logging real names/parent
-    // names/shapes here instead, so the actual rule can come from evidence.
-    const legScrapNearScrew = [];
-    legScrapMeshes.forEach((m) => {
-      const c = worldCentroid(m);
-      let nearestDist = Infinity, nearestName = '';
-      screwGroups.forEach((g) => {
-        g.forEach((sm) => {
-          const d = c.distanceTo(worldCentroid(sm));
-          if (d < nearestDist) { nearestDist = d; nearestName = sm.name; }
-        });
-      });
-      if (nearestDist < 0.08) {
-        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
-        const s = new THREE.Vector3();
-        m.geometry.boundingBox.getSize(s);
-        const dims = [s.x, s.y, s.z].sort((a, b) => a - b);
-        legScrapNearScrew.push({
-          name: m.name,
-          parentName: m.parent ? m.parent.name : null,
-          dist: Number(nearestDist.toFixed(4)),
-          nearestScrewName: nearestName,
-          bboxDims: dims.map((d) => Number(d.toFixed(4))),
-          aspectRatio: Number((dims[2] / Math.max(dims[1], 1e-6)).toFixed(2)),
-        });
-      }
-    });
-    console.log('legScrapMeshes within 0.08 of a screw (candidates — inspect name/aspectRatio to tell shaft from block-face):', legScrapNearScrew);
 
-    // Find any screw group that looks abnormal: either way too spread out
-    const groups = []; // rebuild groups the same way classify() does, using window.__ctModel
-
-    window.__ctModel.traverse((node) => {
-      if (node.name && node.name.includes('91420A')) {
-        const meshes = [];
-        (function collect(n) { if (n.isMesh) meshes.push(n); n.children.forEach(collect); })(node);
-        if (meshes.length) groups.push({ name: node.name, meshes });
-      }
-    });
-
-      const stats = groups.map((g) => {
-      const cs = g.meshes.map(worldCentroid);
-      let maxD = 0;
-      for (let i = 0; i < cs.length; i++)
-        for (let j = i + 1; j < cs.length; j++)
-          maxD = Math.max(maxD, cs[i].distanceTo(cs[j]));
-      return { name: g.name, meshCount: g.meshes.length, spanLength: maxD };
-    });
-
-    stats.sort((a, b) => b.spanLength - a.spanLength);
-    console.log('Top 10 largest-span screw groups:', stats.slice(0, 10));
-    console.log('Groups with only 1 mesh:', stats.filter(s => s.meshCount === 1).length, '/ total', stats.length);
-
-    console.log(
-      'Screw groups after clustering:', screwGroups.length,
-      '— avg meshes/group:', (screwMeshes.length / screwGroups.length).toFixed(2),
-      '(should now be > 1.00, ideally close to 2 if every screw = head + shaft)'
-    );
-
-    const axisSample = screwGroups.slice(0, 10).map((group) => {
-      const fullAxis = screwAxisFromVertices(group[0]);
-      const bboxAxis = principalAxisWorld(group[0]);
-      const angleDeg = THREE.MathUtils.radToDeg(fullAxis.angleTo(bboxAxis));
-      return { name: group[0].name, fullMeshPCA: fullAxis.toArray().map(n=>+n.toFixed(3)), bboxLongAxis: bboxAxis.toArray().map(n=>+n.toFixed(3)), angleBetweenDeg: +angleDeg.toFixed(1) };
-    });
-    
-    console.log('PCA-vs-bbox axis comparison (first 10 screws):', axisSample);
 
     const specialSet = new Set([
       ...topMeshes, ...tableScrapMeshes, ...legScrapMeshes, ...screwMeshes,
@@ -1228,11 +1154,6 @@ loader.load(
         entry.boxes.push(scrapWorldBoxes[i]);
       });
 
-      console.log(
-        'Leg-scrap clusters for this leg (expect exactly 2 entries):',
-        Array.from(scrapClusters.entries()).map(([side, g]) => ({ side, meshCount: g.meshes.length }))
-      );
-
       scrapClusters.forEach(({ meshes, centroids, boxes }) => {
         const c = new THREE.Vector3();
         centroids.forEach((cc) => c.add(cc));
@@ -1333,55 +1254,6 @@ loader.load(
       }
     });
 
-    // DIAGNOSTIC ONLY — no mutation. For each real leg-scrap cluster,
-    // find its nearest 2 screw groups (we expect exactly 2 screws per
-    // physical scrap connector) and log real names, parent names, shapes,
-    // and distances — same approach that worked for the table-screw
-    // matching, instead of guessing another threshold.
-    const legScrapClusterScrewCandidates = legScrapClusterList.map((cluster, idx) => {
-      const distances = screwGroups.map((group) => {
-        const gc = new THREE.Vector3();
-        group.forEach((m) => gc.add(worldCentroid(m)));
-        gc.divideScalar(group.length);
-        return { group, dist: cluster.centroid.distanceTo(gc) };
-      });
-      distances.sort((a, b) => a.dist - b.dist);
-      const nearest2 = distances.slice(0, 2);
-
-      return {
-        clusterIndex: idx,
-        clusterMeshCount: cluster.meshes.length,
-        clusterMeshNames: cluster.meshes.map((m) => m.name),
-        clusterParentNames: cluster.meshes.map((m) => (m.parent ? m.parent.name : null)),
-        clusterCentroid: cluster.centroid.toArray().map((n) => Number(n.toFixed(4))),
-        nearestScrews: nearest2.map(({ group, dist }) => {
-          let shaftMesh = group[0], bestRatio = -Infinity;
-          group.forEach((m) => {
-            if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
-            const s = new THREE.Vector3();
-            m.geometry.boundingBox.getSize(s);
-            const dims = [s.x, s.y, s.z].sort((a, b) => a - b);
-            const ratio = dims[2] / Math.max(dims[1], 1e-6);
-            if (ratio > bestRatio) { bestRatio = ratio; shaftMesh = m; }
-          });
-          const s = new THREE.Vector3();
-          shaftMesh.geometry.boundingBox.getSize(s);
-          const dims = [s.x, s.y, s.z].sort((a, b) => a - b);
-          return {
-            screwMeshNames: group.map((m) => m.name),
-            screwParentNames: group.map((m) => (m.parent ? m.parent.name : null)),
-            meshCount: group.length,
-            dist: Number(dist.toFixed(4)),
-            shaftAspectRatio: Number((dims[2] / Math.max(dims[1], 1e-6)).toFixed(2)),
-            bboxDims: dims.map((d) => Number(d.toFixed(4))),
-          };
-        }),
-      };
-    });
-    console.log(
-      `Leg-scrap clusters: ${legScrapClusterList.length} instances — nearest 2 screws each (evidence for matching rule):`,
-      legScrapClusterScrewCandidates
-    );
 
     // Ground truth: exactly 2 physical fastening screws per leg-scrap
     // connector (the screws that actually pass through the scrap block
@@ -1654,14 +1526,6 @@ loader.load(
       };
     });
 
-    const unclusteredLegScrapMeshes = legScrapMeshes.filter((m) => !meshToScrapCluster.has(m));
-    if (unclusteredLegScrapMeshes.length) {
-      console.warn(
-        `${unclusteredLegScrapMeshes.length} leg-scrap meshes weren't assigned to a connector cluster — their screws will be frozen:`,
-        unclusteredLegScrapMeshes.map((m) => m.name)
-      );
-    }
-
     // Screws inherit their nearest connector's offset. Table-top screws ride
     // almost fully with the connector's rise (they should stay visually
     // seated in the wood as it lifts, not get left behind). Leg-internal
@@ -1747,42 +1611,6 @@ loader.load(
     // could end up nearest to a NEIGHBORING leg's arch or connector instead
     // of its own — logging real names + quadrant indices to confirm before
     // touching the matching logic.
-    function quadrantIndexOf(point) {
-      const dx = point.x - overallCenter.x;
-      const dz = point.z - overallCenter.z;
-      if (dx >= 0 && dz >= 0) return 0;
-      if (dx >= 0 && dz < 0) return 1;
-      if (dx < 0 && dz >= 0) return 2;
-      return 3;
-    }
-
-    const crossQuadrantMismatches = [];
-    screwGroups.forEach((group) => {
-      const info = screwInfo.get(group);
-      if (!info) return;
-      const { best, c } = info;
-      const screwQ = quadrantIndexOf(c);
-
-      if (best) {
-        const bestQ = quadrantIndexOf(best.c);
-        if (bestQ !== screwQ) {
-          crossQuadrantMismatches.push({
-            screwNames: group.map((m) => m.name),
-            screwWorldY: Number(c.y.toFixed(4)),
-            matchType: best.isTableScrap ? 'tableScrapConnector' : 'legScrapConnector',
-            screwQuadrant: screwQ,
-            matchQuadrant: bestQ,
-            screwPos: c.toArray().map((n) => Number(n.toFixed(4))),
-            matchCentroid: best.c.toArray().map((n) => Number(n.toFixed(4))),
-          });
-        }
-      }
-    });
-    crossQuadrantMismatches.sort((a, b) => a.screwWorldY - b.screwWorldY);
-    console.log(
-      `Cross-quadrant screw/connector mismatches: ${crossQuadrantMismatches.length} / ${screwGroups.length} screws (sorted lowest Y first — bottom-of-leg screws most likely to show up here):`,
-      crossQuadrantMismatches
-    );
 
     screwGroups.forEach((group) => {
       if (group.length === 0) return;
@@ -1820,15 +1648,6 @@ loader.load(
     explodeData.forEach((entry) => {
       entry.baseModel = modelSpacePos(entry.mesh);
     });
-
-    console.log('Tabletop:', topMeshes.length, '/ expected 6');
-    console.log('Table-scrap connectors:', tableScrapMeshes.length, '/ expected 24');
-    console.log('Leg-scrap connectors:', legScrapMeshes.length, '/ expected 64');
-    console.log('Screws:', screwMeshes.length, '/ expected 1080');
-    console.log('Middle post:', middleMeshes.length, '/ expected 40');
-    console.log('Right lean:', rightLeanMeshes.length, '/ expected 32');
-    console.log('Left lean:', leftLeanMeshes.length, '/ expected 32');
-    console.log('Uncategorized leg parts:', otherLegMeshes.length, '/ expected 0');
 
     controls.target.copy(modelCenter);
     defaultTarget = modelCenter.clone();
