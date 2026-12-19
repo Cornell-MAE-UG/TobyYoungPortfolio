@@ -88,17 +88,13 @@ image: /assets/images/LIM-Mount-V3.png
     <img src="{{ '/assets/images/LIM-Mount-V2.png' | relative_url }}" alt="LIM mount version 2">
     <p>This version sits much lower, and washers on the four corner screws can bring it down to about 6 mm. It interferes with the cooling system, though. If the pod's wheels can sit deeper in the pod, this design becomes viable, but an adjustable version is better for future pod iterations.</p>
   </div>
-  <div class="img-full">
-    <img src="{{ '/assets/images/LIM-Mount-V2-Markup.png' | relative_url }}" alt="Version 2 with end bracket flagged for redesign">
-    <p class="img-caption">Design review: end bracket flagged for redesign</p>
-  </div>
 </div>
 
 <div class="ver">
   <h3>Version 3: Adjustable height, clear of cooling</h3>
   <span class="tag tag-good">Adjustable height</span><span class="tag tag-good">Clears cooling</span><span class="tag tag-wip">Going on the pod</span>
   <div class="sbs">
-    <img src="{{ '/assets/images/Variable-Height-LIM-Mount-Cover.png' | relative_url }}" alt="LIM mount version 3">
+    <img src="{{ '/assets/images/LIM-Mount-V3.png' | relative_url }}" alt="LIM mount version 3">
     <p>On 11/4 I reworked Version 2 into a variable-height mount that leaves gaps for the cooling system. This is the design I expect to go on the pod.</p>
   </div>
 </div>
