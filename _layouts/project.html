@@ -3,8 +3,9 @@ layout: default
 ---
 
 
+{% unless page.hide_image %}
 <p><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}" class="project-image" /></p>
-
+{% endunless %}
 {{ content }}
 
 <p><strong>Technologies Used</strong>: {{ page.technologies | join: ", " }}</p>
