@@ -54,7 +54,7 @@ image: /assets/images/Variable-Height-LIM-Mount-Cover.png
 <h2>Mount Design</h2>
 <div class="sbs">
   <div>
-    <img src="{{ '/assets/images/LIM-Mount-CAD.png' | relative_url }}" alt="LIM mount CAD">
+    <img src="{{ '/assets/images/Variable-Height-LIM-Mount-Cover.png' | relative_url }}" alt="LIM mount CAD">
     <p class="img-caption">LIM mount assembly</p>
   </div>
   <ul>
@@ -73,7 +73,7 @@ image: /assets/images/Variable-Height-LIM-Mount-Cover.png
     <li>LIM teeth sit in grooves in the bottom plate</li>
   </ul>
   <div>
-    <img src="{{ '/assets/images/LIM-Cover-CAD.png' | relative_url }}" alt="LIM cover CAD">
+    <img src="{{ '/assets/images/LIM-Cover.png' | relative_url }}" alt="LIM cover CAD">
     <p class="img-caption">Cover with removable access port</p>
   </div>
 </div>
