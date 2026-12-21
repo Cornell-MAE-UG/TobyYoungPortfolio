@@ -21,15 +21,3 @@ This video highlights a five-minute dissection of the weed wacker, focusing on i
     allowfullscreen>
   </iframe>
 </div>
-
-## Weed Wacker Tear Down
-
-A more detailed look at the disassembly process, showing how the weed wacker comes apart and revealing fun aspects of our team dynamic. 
-
-<div class="video-container">
-  <iframe
-    src="https://www.youtube.com/embed/dGkGDiIYefo"
-    title="Weedwacker Tear Down"
-    allowfullscreen>
-  </iframe>
-</div>
